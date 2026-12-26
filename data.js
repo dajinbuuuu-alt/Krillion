@@ -1,11 +1,11 @@
 /* Prompt bank and rarity tiers for the daily dive. */
 const TIERS = {
-  1: { name: "Plankton", points: 10, color: "#d7e1f2", blurb: "The answer everyone types first" },
-  2: { name: "Too clever", points: 15, color: "#ffb35c", blurb: "Fits, but dodges the prompt" },
-  3: { name: "Schooler", points: 30, color: "#7deaff", blurb: "A solid answer plenty of people know" },
-  4: { name: "Rare", points: 60, color: "#ff7bac", blurb: "Genuinely uncommon" },
-  5: { name: "Deep cut", points: 85, color: "#bfa7ff", blurb: "Few people would think of it" },
-  6: { name: "One in a krillion", points: 100, color: "#ffe08a", blurb: "The single rarest answer on the list" },
+  1: { name: "Plankton", points: 10, color: "#8fa3c4", blurb: "The answer everyone types first" },
+  2: { name: "Too clever", points: 15, color: "#ff9f43", blurb: "Fits, but dodges the prompt" },
+  3: { name: "Schooler", points: 30, color: "#4de3ff", blurb: "A solid answer plenty of people know" },
+  4: { name: "Rare", points: 60, color: "#ff5252", blurb: "Genuinely uncommon" },
+  5: { name: "Deep cut", points: 85, color: "#9d7bff", blurb: "Few people would think of it" },
+  6: { name: "One in a krillion", points: 100, color: "#ffd166", blurb: "The single rarest answer on the list" },
 };
 const TIER_ORDER = [1, 2, 3, 4, 5, 6];
 

@@ -6,7 +6,7 @@
   const DAY = 86400000;
   const ROUND_SECONDS = 25;
   const ROUNDS = 7;
-  const PX_PER_M = 0.5;
+  const PX_PER_M = 2.0;
   const STORE_KEY = "krillion.v1";
   const LAUNCH_KEY = "2026-01-01";
 
@@ -164,43 +164,34 @@
   }
   function renderLadders() {
     const home = TIER_ORDER.map(tierChipHTML).join("");
-    $("homeTiers").innerHTML = home;
-    $("diveTiers").innerHTML = home;
-  }
-  function highlightLadder(tier) {
-    $("diveTiers").querySelectorAll(".tier-chip").forEach((el) => {
-      const active = tier != null && Number(el.dataset.tier) === tier;
-      el.classList.toggle("active", active);
-      el.style.borderColor = active ? TIERS[tier].color : TIERS[Number(el.dataset.tier)].color + "55";
-    });
+    if ($("homeTiers")) $("homeTiers").innerHTML = home;
   }
 
   /* ---------- Depth scene: camera, markers, sea life ---------- */
   const MAX_DEPTH = 7000;
-  const ZONE_MARKS = [
-    { d: 0, label: "surface" },
-    { d: 1000, label: "the twilight zone" },
-    { d: 4000, label: "the midnight zone" },
-    { d: 6000, label: "the hadal zone" },
-    { d: 7000, label: "the trench floor" },
-  ];
   const ART_VIEW = { fish: "24 10", kelp: "20 60", jelly: "20 24", angler: "26 18", squid: "22 30", whale: "46 16" };
   const LIFE = [
-    { art: "kelp", cls: "kelp", m: 190, left: 2, w: 46, h: 200, delay: -1 },
-    { art: "kelp", cls: "kelp", m: 170, left: 94, w: 42, h: 180, delay: -2.4 },
-    { art: "kelp", cls: "kelp", m: 130, left: 12, w: 32, h: 120, delay: -0.8 },
-    { art: "fish", cls: "fish lit", m: 55, w: 34, dur: 21, delay: -3 },
-    { art: "fish", cls: "fish lit", m: 80, w: 26, dur: 26, delay: -12 },
-    { art: "fish", cls: "fish lit", m: 120, w: 40, dur: 30, delay: -20 },
-    { art: "fish", cls: "fish", m: 150, w: 30, dur: 24, delay: -7 },
-    { art: "fish", cls: "fish", m: 210, w: 44, dur: 34, delay: -16 },
-    { art: "fish", cls: "fish", m: 260, w: 28, dur: 27, delay: -23 },
-    { art: "fish", cls: "fish", m: 330, w: 50, dur: 40, delay: -9 },
-    { art: "jelly", cls: "jelly", m: 760, left: 18, w: 34 },
-    { art: "jelly", cls: "jelly", m: 980, left: 78, w: 26 },
-    { art: "whale", cls: "whale", m: 1300, w: 200, dur: 85, delay: -26 },
-    { art: "squid", cls: "squid", m: 3400, left: 70, w: 64 },
-    { art: "angler", cls: "angler", m: 4500, left: 14, w: 72 },
+    { art: "kelp", cls: "kelp", m: 138, left: 2, w: 46, h: 210, delay: -1 },
+    { art: "kelp", cls: "kelp", m: 120, left: 94, w: 42, h: 186, delay: -2.4 },
+    { art: "kelp", cls: "kelp", m: 100, left: 13, w: 32, h: 124, delay: -0.8 },
+    { art: "kelp", cls: "kelp", m: 420, left: 84, w: 38, h: 160, delay: -1.6 },
+    { art: "kelp", cls: "kelp", m: 900, left: 4, w: 34, h: 140, delay: -3 },
+    { art: "fish", cls: "fish lit", m: 42, w: 34, dur: 21, delay: -3 },
+    { art: "fish", cls: "fish lit", m: 58, w: 26, dur: 26, delay: -12 },
+    { art: "fish", cls: "fish lit", m: 74, w: 40, dur: 30, delay: -20 },
+    { art: "fish", cls: "fish", m: 96, w: 30, dur: 24, delay: -7 },
+    { art: "fish", cls: "fish", m: 122, w: 44, dur: 34, delay: -16 },
+    { art: "fish", cls: "fish", m: 152, w: 28, dur: 27, delay: -23 },
+    { art: "fish", cls: "fish", m: 196, w: 50, dur: 40, delay: -9 },
+    { art: "fish", cls: "fish", m: 250, w: 32, dur: 29, delay: -14 },
+    { art: "fish", cls: "fish", m: 330, w: 46, dur: 38, delay: -4 },
+    { art: "fish", cls: "fish", m: 520, w: 36, dur: 31, delay: -19 },
+    { art: "jelly", cls: "jelly", m: 262, left: 22, w: 36 },
+    { art: "jelly", cls: "jelly", m: 760, left: 78, w: 28 },
+    { art: "whale", cls: "whale", m: 1180, w: 210, dur: 85, delay: -26 },
+    { art: "jelly", cls: "jelly", m: 1500, left: 16, w: 30 },
+    { art: "squid", cls: "squid", m: 3300, left: 70, w: 64 },
+    { art: "angler", cls: "angler", m: 4200, left: 14, w: 72 },
     { art: "angler", cls: "angler", m: 5300, left: 74, w: 56, delay: -2 },
     { art: "jelly", cls: "jelly", m: 6300, left: 30, w: 30 },
   ];
@@ -211,9 +202,6 @@
     for (let d = 100; d <= MAX_DEPTH; d += 100) {
       marks += '<div class="mark' + (d % 500 === 0 ? " big" : "") + '" style="top:' + (d * PX_PER_M) +
         'px"><span>-' + d + "m</span></div>";
-    }
-    for (const z of ZONE_MARKS) {
-      marks += '<div class="zmark" style="top:' + (z.d * PX_PER_M) + 'px">' + z.label + "</div>";
     }
     $("worldMarks").innerHTML = marks;
 
@@ -240,6 +228,8 @@
     if (instant) world.classList.add("no-move");
     world.style.transform = "translateY(" + (-depth * PX_PER_M) + "px)";
     document.body.dataset.zone = zoneInfo(depth).key;
+    const you = $("youMark");
+    if (you) you.classList.toggle("hidden", depth < 50);
     if (instant) { void world.offsetWidth; world.classList.remove("no-move"); }
   }
 
@@ -308,7 +298,7 @@
     setTimeout(() => el.remove(), 1100);
   }
   function fxScore(points) {
-    const box = document.querySelector(".hud-item.score");
+    const box = document.querySelector(".hud-pod.score");
     if (box) {
       const r = box.getBoundingClientRect();
       fxPop("+" + points, r.left + r.width / 2, r.bottom + 6, "gold");
@@ -352,9 +342,9 @@
   function renderSoundBtn() {
     const btn = $("soundBtn");
     if (!btn) return;
-    btn.textContent = store.sound ? "♪ on" : "♪ off";
-    btn.setAttribute("aria-pressed", store.sound ? "true" : "false");
     btn.classList.toggle("off", !store.sound);
+    btn.setAttribute("aria-pressed", store.sound ? "true" : "false");
+    btn.setAttribute("aria-label", store.sound ? "Sound on" : "Sound off");
   }
   function toggleSound() {
     store.sound = !store.sound;
@@ -406,10 +396,9 @@
   }
 
   function updateHud() {
-    roll($("hudDepth"), state.depth, (v) => v.toLocaleString("en-US") + " m");
-    roll($("hudScore"), state.score, (v) => v + "/700");
-    $("hudPrompt").textContent = "Prompt " + (state.idx + 1) + " of " + ROUNDS;
-    $("hudZone").textContent = zoneInfo(state.depth).name;
+    roll($("hudDepth"), state.depth, (v) => v.toLocaleString("en-US") + "m");
+    roll($("hudScore"), state.score, (v) => String(v));
+    $("hudPrompt").textContent = "PROMPT " + (state.idx + 1) + " OF " + ROUNDS;
     const segs = $("hudSegs").children;
     for (let i = 0; i < segs.length; i++) {
       segs[i].className = "seg" + (i < state.entries.length ? " done" : (i === state.idx ? " now" : ""));
@@ -417,10 +406,11 @@
     setGauge(state.depth);
   }
 
-  function modeLabel() {
-    if (state.mode === "daily") return "Daily dive · #" + diveNumber(state.dateKey);
-    if (state.mode === "archive") return "Archive dive · " + prettyDate(state.dateKey, true);
-    return "Unlimited · free play";
+  function modeEyebrow() {
+    const n = state.idx + 1;
+    if (state.mode === "archive") return "ARCHIVE · " + n + " OF " + ROUNDS;
+    if (state.mode === "unlimited") return "UNLIMITED · " + n + " OF " + ROUNDS;
+    return "PROMPT " + n + " OF " + ROUNDS;
   }
 
   function startDive(mode, dateKey) {
@@ -435,9 +425,10 @@
       entries: [],
     };
     $("hudDepth").dataset.val = "0";
-    $("hudDepth").textContent = "0 m";
+    $("hudDepth").textContent = "0m";
     $("hudScore").dataset.val = "0";
-    $("hudScore").textContent = "0/700";
+    $("hudScore").textContent = "0";
+    document.body.dataset.phase = "answering";
     setGauge(0, true);
     show("dive");
     playSound("dive");
@@ -449,16 +440,20 @@
     const p = state.prompts[state.idx];
     pendingSuggestion = null;
     locked = false;
-    $("diveMode").textContent = modeLabel();
+    document.body.dataset.phase = "answering";
+    $("diveMode").textContent = modeEyebrow();
     $("promptText").textContent = p.q;
     $("feedback").textContent = "";
     $("feedback").className = "feedback";
     $("reveal").classList.add("hidden");
+    $("diveCard").classList.remove("hidden");
+    $("answerForm").classList.remove("hidden");
+    $("nextWrap").classList.add("hidden");
+    $("playerKrill").classList.remove("reveal-on");
     $("answerInput").disabled = false;
     $("diveBtn").disabled = false;
     $("answerInput").value = "";
-    $("nextBtn").textContent = state.idx === ROUNDS - 1 ? "See result →" : "Next prompt →";
-    highlightLadder(null);
+    $("nextBtn").textContent = state.idx === ROUNDS - 1 ? "FINISH ▼" : "DESCEND ▼";
     updateHud();
     retrigger($("diveCard"), "card-in", 420);
     $("answerInput").focus();
@@ -526,17 +521,16 @@
     $("answerInput").disabled = true;
     $("diveBtn").disabled = true;
     updateHud();
-    highlightLadder(tier);
     $("feedback").textContent = "";
     $("feedback").className = "feedback";
-    showReveal("+ " + points + " points · " + TIERS[tier].name);
-    $("revealTier").style.color = TIERS[tier].color;
-    $("revealDetail").textContent = "“" + label + "” is " + TIERS[tier].name + ". You sank " +
-      (points * 10).toLocaleString("en-US") + " m to " + state.depth.toLocaleString("en-US") +
-      " m (" + zoneInfo(state.depth).name + ").";
-    retrigger($("revealTier"), "gild", 850);
+    showReveal({
+      title: TIERS[tier].name,
+      color: TIERS[tier].color,
+      answer: "“" + cap(label) + "”",
+      points: "+" + points + " PTS · sink " + (points * 10) + "m",
+      sub: REVEAL_LINES[tier],
+    });
     fxScore(points);
-    retrigger($("diveCard"), "punch", 520);
     if (tier >= 4) retrigger($("ocean"), "shake", 650);
     retrigger($("playerKrill"), "blub-on", 950);
     playSound(tier >= 4 ? "big" : "good");
@@ -556,18 +550,42 @@
     $("feedback").textContent = "";
     $("feedback").className = "feedback";
     updateHud();
-    showReveal("Time's up — no echo");
-    $("revealTier").style.color = "#a3b6d6";
-    $("revealDetail").textContent = "No answer this time. You stay at " + state.depth.toLocaleString("en-US") + " m.";
+    showReveal({
+      title: "NOTHING LANDED",
+      color: "#ff9f43",
+      answer: "—",
+      points: "+0 PTS",
+      sub: "the clock beat you to it.",
+    });
     playSound("time");
-    retrigger($("diveCard"), "jolt", 380);
   }
 
-  function showReveal(title, detail, tierColor) {
-    $("revealTier").textContent = title;
-    if (tierColor) $("revealTier").style.color = tierColor;
-    if (detail !== undefined) $("revealDetail").textContent = detail;
+  const REVEAL_LINES = {
+    1: "Correct, but everyone said it.",
+    2: "Clever. A bit off the beaten path.",
+    3: "Solid. Plenty of people know it.",
+    4: "Rare. Few divers think of that one.",
+    5: "A deep cut. Almost nobody said that.",
+    6: "One in a krillion. You have the trench to yourself.",
+  };
+  function cap(s) {
+    s = String(s || "");
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  function showReveal(o) {
+    $("revealTier").textContent = o.title;
+    $("revealTier").style.color = o.color;
+    $("revealAnswer").textContent = o.answer;
+    $("revealPoints").textContent = o.points;
+    $("revealDetail").textContent = o.sub;
+    $("diveCard").classList.add("hidden");
+    $("answerForm").classList.add("hidden");
+    $("nextWrap").classList.remove("hidden");
     $("reveal").classList.remove("hidden");
+    $("playerKrill").classList.add("reveal-on");
+    retrigger($("revealTier"), "gild", 800);
+    document.body.dataset.phase = "feedback";
     $("nextBtn").focus();
   }
 
@@ -581,6 +599,7 @@
   function finishDive() {
     stopTimer();
     locked = true;
+    document.body.dataset.phase = "";
     const record = {
       dateKey: state.dateKey,
       mode: state.mode,
@@ -714,16 +733,16 @@
     const key = todayKey();
     const played = store.results[key];
     const streak = computeStreak();
+    const btn = $("startDaily");
+    const sub = $("promoDailySub");
     if (played) {
-      $("startDaily").textContent = "See today's result";
-      $("dailyNote").textContent = "Dive #" + diveNumber(key) + " is done: " + played.depth.toLocaleString("en-US") +
-        " m. A new dive arrives at midnight UTC." + (streak ? " Streak: " + streak + (streak === 1 ? " day." : " days.") : "");
+      if (btn) btn.textContent = "▼ SEE RESULT ▼";
+      if (sub) sub.textContent = "Done · " + played.depth.toLocaleString("en-US") + "m";
     } else {
-      $("startDaily").textContent = "▼ Begin descent ▼";
-      $("dailyNote").textContent = "Dive #" + diveNumber(key) + " · " + prettyDate(key, true) +
-        (streak ? " · Streak: " + streak + (streak === 1 ? " day" : " days") : "");
+      if (btn) btn.textContent = "▼ Begin descent ▼";
+      if (sub) sub.textContent = "Dive #" + diveNumber(key) + " · 7 prompts";
     }
-    $("topMeta").textContent = "Dive #" + diveNumber(key) + " · " + prettyDate(key, true);
+    if ($("dailyNote")) $("dailyNote").textContent = "DIVE #" + diveNumber(key) + " · STREAK " + streak;
   }
 
   function renderArchive() {
@@ -749,9 +768,29 @@
   }
 
   /* ---------- Wiring ---------- */
+  let menuOpen = false;
+  function toggleMenu(open) {
+    menuOpen = open;
+    $("menu").classList.toggle("hidden", !open);
+    $("menuScrim").classList.toggle("hidden", !open);
+    $("menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function openHowto(open) {
+    const panel = $("howto");
+    const on = open === undefined ? panel.classList.contains("hidden") : open;
+    panel.classList.toggle("hidden", !on);
+    $("howtoBtn").setAttribute("aria-expanded", on ? "true" : "false");
+    $("howtoBtn").textContent = (on ? "▾" : "▸") + " HOW TO PLAY";
+  }
+  function closeNotice() {
+    const card = $("noticeCard");
+    if (card) { card.classList.remove("notice-open"); }
+  }
   function goHome() {
     stopTimer();
     locked = true;
+    document.body.dataset.phase = "";
+    if (menuOpen) toggleMenu(false);
     refreshHomeMeta();
     show("home");
     setGauge(0, true);
@@ -762,6 +801,7 @@
     if (played) {
       renderResult(played, { summary: "Today's dive is done. Verdict: " + verdict(played.depth) });
       show("result");
+      setGauge(played.depth, true);
     } else {
       startDive("daily", key);
     }
@@ -786,18 +826,39 @@
     setGauge(0, true);
 
     $("soundBtn").addEventListener("click", toggleSound);
-    $("brandBtn").addEventListener("click", goHome);
-    $("navDaily").addEventListener("click", openDaily);
-    $("navArchive").addEventListener("click", openArchive);
-    $("navUnlimited").addEventListener("click", openUnlimited);
+    $("menuBtn").addEventListener("click", () => toggleMenu(!menuOpen));
+    $("menuClose").addEventListener("click", () => toggleMenu(false));
+    $("menuScrim").addEventListener("click", () => toggleMenu(false));
+    $("menuDaily").addEventListener("click", () => { toggleMenu(false); openDaily(); });
+    $("menuUnlimited").addEventListener("click", () => { toggleMenu(false); openUnlimited(); });
+    $("menuArchive").addEventListener("click", () => { toggleMenu(false); openArchive(); });
+    $("menuHowto").addEventListener("click", () => { toggleMenu(false); goHome(); openHowto(true); });
+    $("alertClose").addEventListener("click", () => { document.body.classList.add("no-alert"); });
+    $("howtoBtn").addEventListener("click", () => openHowto());
+    $("footHowto").addEventListener("click", () => { window.scrollTo({ top: 0 }); openHowto(true); });
+    $("footArchive").addEventListener("click", openArchive);
+    $("customBtn").addEventListener("click", openUnlimited);
+    $("shirtBtn").addEventListener("click", () => $("noticeCard").classList.toggle("notice-open"));
+    $("noticeClose").addEventListener("click", closeNotice);
+    $("noticeStart").addEventListener("click", () => { closeNotice(); openDaily(); });
+    $("moreAboutBtn").addEventListener("click", () => {
+      const panel = $("aboutPanel");
+      const hid = panel.classList.toggle("hidden");
+      $("moreAboutBtn").textContent = "MORE ABOUT KRILLION.CA " + (hid ? "▾" : "▴");
+      $("moreAboutBtn").setAttribute("aria-expanded", hid ? "false" : "true");
+    });
     $("startDaily").addEventListener("click", openDaily);
-    $("homeArchive").addEventListener("click", openArchive);
+    $("homeDaily").addEventListener("click", openDaily);
+    $("homePlay").addEventListener("click", openDaily);
     $("homeUnlimited").addEventListener("click", openUnlimited);
+    $("homeCreate").addEventListener("click", openUnlimited);
+    $("homeArchive").addEventListener("click", openArchive);
     $("archiveHome").addEventListener("click", goHome);
     $("resultHome").addEventListener("click", goHome);
     $("answerForm").addEventListener("submit", onSubmit);
     $("nextBtn").addEventListener("click", nextPrompt);
     $("againBtn").addEventListener("click", openUnlimited);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menuOpen) toggleMenu(false); });
 
     $("archiveList").addEventListener("click", (e) => {
       const play = e.target.closest("[data-play]");
