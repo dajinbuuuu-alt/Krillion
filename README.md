@@ -20,7 +20,19 @@ https://dajinbuuuu-alt.github.io/Krillion/
 - **Unlimited** — free play with random prompts; does not affect your streak.
 - **Rarity tiers** — Plankton (10), Too clever (15), Schooler (30), Rare (60),
   Deep cut (85), One in a krillion (100).
-- Typo hints ("did you mean …?"), a depth gauge with ocean zones, and a result
+- **Animated dive scene** — a boot screen, sky with sun, clouds and a boat, a
+  waterline that scrolls as you sink, kelp, fish, jellyfish, a whale, a squid,
+  anglerfish, a trench floor, rising bubbles and drifting marine snow.
+- **Descent camera** — every point moves the world down past depth marks and
+  zone lines (twilight, midnight, hadal), so deeper answers show darker water.
+- **Sonar timer** — a sweeping sonar dial with digits, plus a fuse bar that
+  turns red in the last five seconds.
+- **Feedback effects** — rolling score and depth, a floating "+points", card
+  punch, screen shake on rare answers, a jolt and buzz on no echo, a gilded
+  reveal, and a staggered result list.
+- **Sound** — small synth bleeps for answers, misses, ticks and the finish, with
+  a `♪ on / off` toggle. The setting is saved in the browser.
+- Typo hints ("did you mean …?"), a depth count and zone label, and a result
   card you can copy.
 - Streak, best dive and per-day results are kept in `localStorage`. No accounts
   and no backend.
@@ -38,13 +50,14 @@ Then open http://localhost:3000.
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/pages.yml` and publishes the site to
-GitHub Pages. The workflow uses `actions/configure-pages` with
-`enablement: true`, so the first run turns Pages on.
+GitHub Pages.
 
 ## Files
 
-- `index.html` — screens: home, dive, result, archive, and the depth gauge.
-- `styles.css` — pixel-CRT deep-sea theme, layout and animations.
+- `index.html` — pixel-art symbols, the ocean scene, screens (home, dive,
+  result, archive), the sonar dock and the effects layer.
+- `styles.css` — pixel-CRT theme, scene layers, layout, keyframes.
 - `data.js` — the six tiers and the prompt bank with tiered answers.
-- `app.js` — game logic: daily seeding, answer matching, timer, storage.
+- `app.js` — game logic: daily seeding, answer matching, timer, scene camera,
+  effects, sound, storage.
 - `.github/workflows/pages.yml` — GitHub Pages deploy workflow.

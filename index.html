@@ -12,54 +12,192 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-zone="surface">
+<body data-zone="surface" data-screen="home">
+
+  <!-- Pixel art symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="krillArt" viewBox="0 0 20 20" shape-rendering="crispEdges">
+      <g fill="#ff8fa8">
+        <rect x="8" y="3" width="4" height="2"/>
+        <rect x="11" y="4" width="3" height="3"/>
+        <rect x="13" y="6" width="3" height="3"/>
+        <rect x="14" y="8" width="3" height="4"/>
+      </g>
+      <g fill="#ff4d73">
+        <rect x="5" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/>
+        <rect x="3" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/>
+        <rect x="7" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/>
+        <rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/>
+        <rect x="12" y="9" width="4" height="4"/>
+        <rect x="11" y="12" width="4" height="3"/>
+        <rect x="8" y="14" width="5" height="3"/>
+        <rect x="5" y="15" width="4" height="2"/>
+        <rect x="6" y="17" width="4" height="2"/>
+        <rect x="4" y="16" width="2" height="3"/>
+      </g>
+      <g fill="#c2183f">
+        <rect x="8" y="8" width="1" height="2"/><rect x="9" y="10" width="1" height="2"/>
+        <rect x="10" y="12" width="1" height="2"/>
+        <rect x="12" y="15" width="1" height="3"/><rect x="7" y="17" width="1" height="2"/>
+      </g>
+      <rect x="10" y="5" width="2" height="2" fill="#050a14"/>
+      <rect x="10" y="5" width="1" height="1" fill="#e8f1ff"/>
+    </symbol>
+    <symbol id="cloudArt" viewBox="0 0 28 10" shape-rendering="crispEdges">
+      <g fill="#f2fbff">
+        <rect x="6" y="0" width="9" height="2"/>
+        <rect x="14" y="1" width="6" height="1"/>
+        <rect x="2" y="2" width="20" height="2"/>
+        <rect x="0" y="4" width="26" height="2"/>
+        <rect x="4" y="6" width="18" height="1"/>
+      </g>
+    </symbol>
+    <symbol id="boatArt" viewBox="0 0 46 16" shape-rendering="crispEdges">
+      <g fill="#cfe6f7">
+        <rect x="0" y="9" width="40" height="4"/>
+        <rect x="5" y="7" width="30" height="2"/>
+        <rect x="18" y="0" width="2" height="8"/>
+        <rect x="20" y="1" width="9" height="6"/>
+      </g>
+      <g fill="#ff5d8f">
+        <rect x="20" y="1" width="4" height="2"/>
+        <rect x="41" y="4" width="2" height="11"/>
+      </g>
+    </symbol>
+    <symbol id="fishArt" viewBox="0 0 24 10" shape-rendering="crispEdges">
+      <g fill="currentColor">
+        <rect x="5" y="2" width="11" height="6"/>
+        <rect x="16" y="3" width="2" height="4"/>
+        <rect x="2" y="0" width="3" height="3"/>
+        <rect x="2" y="7" width="3" height="3"/>
+        <rect x="1" y="3" width="3" height="4"/>
+        <rect x="18" y="4" width="5" height="2"/>
+      </g>
+      <rect x="7" y="3" width="2" height="2" fill="#e8f1ff" opacity="0.3"/>
+    </symbol>
+    <symbol id="jellyArt" viewBox="0 0 20 24" shape-rendering="crispEdges">
+      <g fill="#ff7bac">
+        <rect x="5" y="2" width="10" height="2"/>
+        <rect x="3" y="4" width="14" height="4"/>
+        <rect x="4" y="7" width="12" height="2"/>
+      </g>
+      <g fill="#ff7bac" opacity="0.65">
+        <rect x="4" y="10" width="2" height="8"/><rect x="8" y="10" width="2" height="11"/>
+        <rect x="12" y="10" width="2" height="9"/><rect x="16" y="10" width="2" height="7"/>
+      </g>
+      <rect x="7" y="5" width="2" height="2" fill="#e8f1ff" opacity="0.6"/>
+    </symbol>
+    <symbol id="anglerArt" viewBox="0 0 26 18" shape-rendering="crispEdges">
+      <g fill="#0b2239">
+        <rect x="4" y="6" width="14" height="8"/>
+        <rect x="2" y="8" width="3" height="4"/>
+        <rect x="17" y="7" width="4" height="5"/>
+        <rect x="20" y="9" width="4" height="2"/>
+        <rect x="6" y="4" width="3" height="3"/>
+      </g>
+      <g fill="#ffd166">
+        <rect x="4" y="2" width="2" height="2"/>
+        <rect x="5" y="3" width="2" height="2"/>
+      </g>
+      <rect x="7" y="8" width="2" height="2" fill="#ff5d8f"/>
+      <g fill="#cfe6f7" opacity="0.8">
+        <rect x="9" y="14" width="1" height="2"/><rect x="11" y="14" width="1" height="3"/>
+        <rect x="13" y="14" width="1" height="3"/><rect x="15" y="14" width="1" height="2"/>
+      </g>
+    </symbol>
+    <symbol id="squidArt" viewBox="0 0 22 30" shape-rendering="crispEdges">
+      <g fill="#2a1030">
+        <rect x="7" y="2" width="8" height="8"/>
+        <rect x="5" y="6" width="12" height="6"/>
+      </g>
+      <g fill="#3d1a44">
+        <rect x="6" y="12" width="2" height="12"/><rect x="9" y="12" width="2" height="14"/>
+        <rect x="12" y="12" width="2" height="13"/><rect x="15" y="12" width="2" height="11"/>
+      </g>
+      <g fill="#e8f1ff" opacity="0.7">
+        <rect x="8" y="5" width="2" height="2"/><rect x="13" y="5" width="2" height="2"/>
+      </g>
+    </symbol>
+    <symbol id="whaleArt" viewBox="0 0 46 16" shape-rendering="crispEdges">
+      <g fill="#071d33">
+        <rect x="6" y="4" width="26" height="8"/>
+        <rect x="2" y="6" width="5" height="5"/>
+        <rect x="30" y="5" width="6" height="4"/>
+        <rect x="36" y="3" width="6" height="2"/>
+        <rect x="40" y="1" width="4" height="2"/>
+        <rect x="36" y="9" width="6" height="2"/>
+        <rect x="41" y="10" width="4" height="3"/>
+      </g>
+      <rect x="10" y="6" width="2" height="2" fill="#4de3ff" opacity="0.5"/>
+    </symbol>
+    <symbol id="kelpArt" viewBox="0 0 20 60" shape-rendering="crispEdges">
+      <path d="M10 60 C5 51 15 44 10 35 C5 26 15 19 10 10 C7 5 11 3 10 0" fill="none" stroke="currentColor" stroke-width="3"/>
+      <g fill="currentColor">
+        <rect x="11" y="20" width="6" height="3"/>
+        <rect x="3" y="31" width="6" height="3"/>
+        <rect x="11" y="43" width="6" height="3"/>
+      </g>
+    </symbol>
+    <symbol id="rockArt" viewBox="0 0 120 30" shape-rendering="crispEdges">
+      <g fill="#020710">
+        <rect x="0" y="18" width="120" height="12"/>
+        <rect x="8" y="10" width="18" height="8"/>
+        <rect x="30" y="14" width="14" height="4"/>
+        <rect x="48" y="6" width="22" height="12"/>
+        <rect x="74" y="12" width="16" height="6"/>
+        <rect x="92" y="8" width="20" height="10"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div id="boot" aria-hidden="true">
+    <svg viewBox="0 0 20 20"><use href="#krillArt"/></svg>
+    <p>descending…</p>
+  </div>
+
   <div id="ocean" aria-hidden="true">
-    <div class="sky">
-      <svg class="sun" viewBox="0 0 20 20" shape-rendering="crispEdges">
-        <g fill="#fff3c4">
-          <rect x="6" y="1" width="8" height="18"/>
-          <rect x="1" y="6" width="18" height="8"/>
-          <rect x="3" y="3" width="14" height="14"/>
-        </g>
-        <g fill="#ffe08a">
-          <rect x="5" y="5" width="10" height="10"/>
-        </g>
-      </svg>
-      <svg class="cloud c1" viewBox="0 0 28 10" shape-rendering="crispEdges">
-        <g fill="#f2fbff">
-          <rect x="6" y="0" width="9" height="2"/>
-          <rect x="14" y="1" width="6" height="1"/>
-          <rect x="2" y="2" width="20" height="2"/>
-          <rect x="0" y="4" width="26" height="2"/>
-          <rect x="4" y="6" width="18" height="1"/>
-        </g>
-      </svg>
-      <svg class="cloud c2" viewBox="0 0 28 10" shape-rendering="crispEdges">
-        <g fill="#f2fbff">
-          <rect x="7" y="0" width="11" height="2"/>
-          <rect x="3" y="2" width="22" height="2"/>
-          <rect x="0" y="4" width="28" height="2"/>
-          <rect x="5" y="6" width="20" height="1"/>
-        </g>
-      </svg>
-      <svg class="cloud c3" viewBox="0 0 28 10" shape-rendering="crispEdges">
-        <g fill="#e2f4ff">
-          <rect x="8" y="0" width="8" height="2"/>
-          <rect x="4" y="2" width="18" height="2"/>
-          <rect x="0" y="4" width="24" height="2"/>
-        </g>
-      </svg>
+    <div id="world">
+      <div class="sky">
+        <svg class="sun" viewBox="0 0 20 20" shape-rendering="crispEdges">
+          <g fill="#fff3c4">
+            <rect x="6" y="1" width="8" height="18"/>
+            <rect x="1" y="6" width="18" height="8"/>
+            <rect x="3" y="3" width="14" height="14"/>
+          </g>
+          <g fill="#ffe08a">
+            <rect x="5" y="5" width="10" height="10"/>
+          </g>
+        </svg>
+        <svg class="cloud c1" viewBox="0 0 28 10"><use href="#cloudArt"/></svg>
+        <svg class="cloud c2" viewBox="0 0 28 10"><use href="#cloudArt"/></svg>
+        <svg class="cloud c3" viewBox="0 0 28 10"><use href="#cloudArt"/></svg>
+      </div>
+      <div class="rays"></div>
+      <div class="water"></div>
+      <div class="surface-line"></div>
+      <svg class="boat" viewBox="0 0 46 16"><use href="#boatArt"/></svg>
+      <div class="life" id="worldLife"></div>
+      <div class="marks" id="worldMarks"></div>
+      <div class="trench">
+        <svg viewBox="0 0 120 30" preserveAspectRatio="none"><use href="#rockArt"/></svg>
+      </div>
     </div>
-    <div class="bands"></div>
+    <div class="snow" id="snow"></div>
     <div class="bubbles" id="bubbles"></div>
+    <div id="playerKrill">
+      <svg viewBox="0 0 20 20"><use href="#krillArt"/></svg>
+      <span class="blub">blub!</span>
+    </div>
   </div>
   <div class="vignette" aria-hidden="true"></div>
   <div class="crt" aria-hidden="true"></div>
+  <div id="fx" aria-hidden="true"></div>
 
   <header class="topbar">
     <button class="brand" id="brandBtn" type="button" aria-label="Krillion home">KRIL<span>LION</span></button>
     <div class="top-meta" id="topMeta"></div>
     <nav class="topnav" aria-label="Main">
+      <button id="soundBtn" type="button" aria-pressed="true" aria-label="Sound">♪ on</button>
       <button id="navDaily" type="button">Daily dive</button>
       <button id="navArchive" type="button">Archive ⟲</button>
       <button id="navUnlimited" type="button">Unlimited ∞</button>
@@ -71,33 +209,7 @@
     <section id="screen-home" class="screen">
       <p class="eyebrow">The daily dive</p>
       <div class="hero-row">
-        <svg class="krill" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">
-          <g fill="#ff8fa8">
-            <rect x="8" y="3" width="4" height="2"/>
-            <rect x="11" y="4" width="3" height="3"/>
-            <rect x="13" y="6" width="3" height="3"/>
-            <rect x="14" y="8" width="3" height="4"/>
-          </g>
-          <g fill="#ff4d73">
-            <rect x="5" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/>
-            <rect x="3" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/>
-            <rect x="7" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/>
-            <rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/>
-            <rect x="12" y="9" width="4" height="4"/>
-            <rect x="11" y="12" width="4" height="3"/>
-            <rect x="8" y="14" width="5" height="3"/>
-            <rect x="5" y="15" width="4" height="2"/>
-            <rect x="6" y="17" width="4" height="2"/>
-            <rect x="4" y="16" width="2" height="3"/>
-          </g>
-          <g fill="#c2183f">
-            <rect x="8" y="8" width="1" height="2"/><rect x="9" y="10" width="1" height="2"/>
-            <rect x="10" y="12" width="1" height="2"/>
-            <rect x="12" y="15" width="1" height="3"/><rect x="7" y="17" width="1" height="2"/>
-          </g>
-          <rect x="10" y="5" width="2" height="2" fill="#050a14"/>
-          <rect x="10" y="5" width="1" height="1" fill="#e8f1ff"/>
-        </svg>
+        <svg class="krill" viewBox="0 0 20 20"><use href="#krillArt"/></svg>
         <h1 class="logo">KRILLION</h1>
       </div>
       <p class="tagline">7 prompts · 25 seconds each · rarer answers sink deeper</p>
@@ -126,36 +238,25 @@
     <!-- DIVE -->
     <section id="screen-dive" class="screen hidden">
       <div class="hud">
-        <div class="hud-item">
+        <div class="hud-item depth">
           <span class="hud-label">Depth</span>
           <span class="hud-value" id="hudDepth">0 m</span>
+          <span class="hud-sub" id="hudZone">Surface</span>
         </div>
-        <div class="hud-item">
+        <div class="hud-item prog">
+          <div class="segs" id="hudSegs" aria-hidden="true"></div>
+          <span class="hud-sub" id="hudPrompt">Prompt 1 of 7</span>
+        </div>
+        <div class="hud-item score">
           <span class="hud-label">Score</span>
-          <span class="hud-value" id="hudScore">0</span>
-        </div>
-        <div class="hud-item">
-          <span class="hud-label">Prompt</span>
-          <span class="hud-value" id="hudPrompt">1 / 7</span>
-        </div>
-        <div class="hud-item timer">
-          <span class="hud-label">Time</span>
-          <span class="hud-value" id="hudTime">25</span>
+          <span class="hud-value" id="hudScore">0/700</span>
         </div>
       </div>
-      <div class="timebar" aria-hidden="true"><div id="timeFill"></div></div>
 
       <div class="dive-card" id="diveCard">
         <p class="dive-mode" id="diveMode"></p>
         <h2 class="prompt" id="promptText"></h2>
-        <form id="answerForm" autocomplete="off">
-          <label class="sr-only" for="answerInput">Your answer</label>
-          <div class="answer-row">
-            <input id="answerInput" type="text" maxlength="60" placeholder="Name one thing..." autocomplete="off" autocapitalize="off" spellcheck="false">
-            <button class="btn primary" id="diveBtn" type="submit">Dive</button>
-          </div>
-        </form>
-        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <p class="dive-note">▼ rarer answers sink deeper ▼</p>
         <div class="ladder" id="diveTiers"></div>
 
         <div class="reveal hidden" id="reveal">
@@ -164,6 +265,20 @@
           <button class="btn primary" id="nextBtn" type="button">Next prompt →</button>
         </div>
       </div>
+
+      <form id="answerForm" class="dock" autocomplete="off">
+        <div class="sonar" id="sonar" aria-hidden="true">
+          <div class="sonar-sweep"></div>
+          <span class="sonar-num" id="hudTime">25</span>
+        </div>
+        <div class="dock-col">
+          <label class="sr-only" for="answerInput">Your answer</label>
+          <input id="answerInput" type="text" maxlength="60" placeholder="type one answer..." autocomplete="off" autocapitalize="off" spellcheck="false">
+          <div class="fuse" aria-hidden="true"><div id="timeFill"></div></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+        </div>
+        <button class="btn primary" id="diveBtn" type="submit">Dive</button>
+      </form>
     </section>
 
     <!-- RESULT -->
@@ -194,14 +309,6 @@
       </div>
     </section>
   </main>
-
-  <!-- DEPTH GAUGE -->
-  <aside id="gauge" aria-hidden="true">
-    <div class="gauge-track">
-      <div class="gauge-pointer"></div>
-      <div class="ruler" id="ruler"></div>
-    </div>
-  </aside>
 
   <script src="data.js"></script>
   <script src="app.js"></script>

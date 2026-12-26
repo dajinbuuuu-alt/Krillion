@@ -6,7 +6,7 @@
   const DAY = 86400000;
   const ROUND_SECONDS = 25;
   const ROUNDS = 7;
-  const PX_PER_M = 0.11;
+  const PX_PER_M = 0.5;
   const STORE_KEY = "krillion.v1";
   const LAUNCH_KEY = "2026-01-01";
 
@@ -37,9 +37,10 @@
         results: raw.results && typeof raw.results === "object" ? raw.results : {},
         archive: raw.archive && typeof raw.archive === "object" ? raw.archive : {},
         unlimitedBest: typeof raw.unlimitedBest === "number" ? raw.unlimitedBest : 0,
+        sound: raw.sound !== false,
       };
     } catch (e) {
-      return { results: {}, archive: {}, unlimitedBest: 0 };
+      return { results: {}, archive: {}, unlimitedBest: 0, sound: true };
     }
   }
   let store = loadStore();
@@ -174,37 +175,74 @@
     });
   }
 
-  /* ---------- Depth gauge ---------- */
-  // Zone labels sit just below their depth tick so the two never overlap.
-  const ZONES = [
-    { d: 180, label: "Surface" },
-    { d: 380, label: "Sunlight zone" },
-    { d: 1180, label: "Twilight zone" },
-    { d: 4180, label: "Midnight zone" },
-    { d: 6180, label: "Abyssal zone" },
-    { d: 6750, label: "Hadal zone" },
-  ];
+  /* ---------- Depth scene: camera, markers, sea life ---------- */
   const MAX_DEPTH = 7000;
-  function buildRuler() {
-    let html = "";
-    for (let d = 0; d <= MAX_DEPTH; d += 1000) {
-      html += '<div class="tick" style="top:' + (d * PX_PER_M) + 'px"><span class="t-label">' +
-        (d === 0 ? "0 m" : d.toLocaleString("en-US") + " m") + '</span><span class="t-line"></span></div>';
+  const ZONE_MARKS = [
+    { d: 0, label: "surface" },
+    { d: 1000, label: "the twilight zone" },
+    { d: 4000, label: "the midnight zone" },
+    { d: 6000, label: "the hadal zone" },
+    { d: 7000, label: "the trench floor" },
+  ];
+  const ART_VIEW = { fish: "24 10", kelp: "20 60", jelly: "20 24", angler: "26 18", squid: "22 30", whale: "46 16" };
+  const LIFE = [
+    { art: "kelp", cls: "kelp", m: 190, left: 2, w: 46, h: 200, delay: -1 },
+    { art: "kelp", cls: "kelp", m: 170, left: 94, w: 42, h: 180, delay: -2.4 },
+    { art: "kelp", cls: "kelp", m: 130, left: 12, w: 32, h: 120, delay: -0.8 },
+    { art: "fish", cls: "fish lit", m: 55, w: 34, dur: 21, delay: -3 },
+    { art: "fish", cls: "fish lit", m: 80, w: 26, dur: 26, delay: -12 },
+    { art: "fish", cls: "fish lit", m: 120, w: 40, dur: 30, delay: -20 },
+    { art: "fish", cls: "fish", m: 150, w: 30, dur: 24, delay: -7 },
+    { art: "fish", cls: "fish", m: 210, w: 44, dur: 34, delay: -16 },
+    { art: "fish", cls: "fish", m: 260, w: 28, dur: 27, delay: -23 },
+    { art: "fish", cls: "fish", m: 330, w: 50, dur: 40, delay: -9 },
+    { art: "jelly", cls: "jelly", m: 760, left: 18, w: 34 },
+    { art: "jelly", cls: "jelly", m: 980, left: 78, w: 26 },
+    { art: "whale", cls: "whale", m: 1300, w: 200, dur: 85, delay: -26 },
+    { art: "squid", cls: "squid", m: 3400, left: 70, w: 64 },
+    { art: "angler", cls: "angler", m: 4500, left: 14, w: 72 },
+    { art: "angler", cls: "angler", m: 5300, left: 74, w: 56, delay: -2 },
+    { art: "jelly", cls: "jelly", m: 6300, left: 30, w: 30 },
+  ];
+  let curDepth = 0;
+
+  function buildWorld() {
+    let marks = "";
+    for (let d = 100; d <= MAX_DEPTH; d += 100) {
+      marks += '<div class="mark' + (d % 500 === 0 ? " big" : "") + '" style="top:' + (d * PX_PER_M) +
+        'px"><span>-' + d + "m</span></div>";
     }
-    for (const z of ZONES) {
-      html += '<div class="tick zone" style="top:' + (z.d * PX_PER_M) + 'px"><span class="t-label">' + z.label +
-        '</span><span class="t-line"></span></div>';
+    for (const z of ZONE_MARKS) {
+      marks += '<div class="zmark" style="top:' + (z.d * PX_PER_M) + 'px">' + z.label + "</div>";
     }
-    $("ruler").innerHTML = html;
+    $("worldMarks").innerHTML = marks;
+
+    let life = "";
+    for (const it of LIFE) {
+      let style = "top:" + (it.m * PX_PER_M) + "px;";
+      if (it.left != null) style += "left:" + it.left + "%;";
+      if (it.w) style += "width:" + it.w + "px;";
+      if (it.h) style += "height:" + it.h + "px;";
+      if (it.dur) style += "animation-duration:" + it.dur + "s;";
+      if (it.delay != null) style += "animation-delay:" + it.delay + "s;";
+      life += '<svg class="' + it.cls + '" style="' + style + '" viewBox="0 0 ' + ART_VIEW[it.art] +
+        '" aria-hidden="true"><use href="#' + it.art + 'Art"/></svg>';
+    }
+    $("worldLife").innerHTML = life;
+
+    $("hudSegs").innerHTML = Array.from({ length: ROUNDS }, () => '<span class="seg"></span>').join("");
   }
-  function setGauge(depth) {
-    const track = document.querySelector(".gauge-track");
-    if (!track) return;
-    const h = track.clientHeight || window.innerHeight;
-    const y = h / 2 - depth * PX_PER_M;
-    $("ruler").style.transform = "translateY(" + y + "px)";
+
+  function setGauge(depth, instant) {
+    curDepth = depth;
+    const world = $("world");
+    if (!world) return;
+    if (instant) world.classList.add("no-move");
+    world.style.transform = "translateY(" + (-depth * PX_PER_M) + "px)";
     document.body.dataset.zone = zoneInfo(depth).key;
+    if (instant) { void world.offsetWidth; world.classList.remove("no-move"); }
   }
+
   function spawnBubbles() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const box = $("bubbles");
@@ -219,11 +257,116 @@
       b.style.animationDelay = (-Math.random() * 20) + "s";
       box.appendChild(b);
     }
+    const snow = $("snow");
+    for (let i = 0; i < 34; i++) {
+      const s = document.createElement("span");
+      s.className = "flake";
+      const size = 1 + Math.random() * 2;
+      s.style.width = size + "px";
+      s.style.height = size + "px";
+      s.style.left = (Math.random() * 100) + "%";
+      s.style.animationDuration = (14 + Math.random() * 26) + "s";
+      s.style.animationDelay = (-Math.random() * 30) + "s";
+      s.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+      snow.appendChild(s);
+    }
+  }
+
+  /* ---------- Number roll + effects ---------- */
+  function roll(el, to, fmt) {
+    const from = Number(el.dataset.val || 0);
+    el.dataset.val = String(to);
+    cancelAnimationFrame(el._raf || 0);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || from === to) {
+      el.textContent = fmt(to);
+      return;
+    }
+    const start = performance.now();
+    const dur = 420;
+    function step(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * e));
+      if (t < 1) el._raf = requestAnimationFrame(step);
+    }
+    el._raf = requestAnimationFrame(step);
+  }
+  function retrigger(el, cls, ms) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    if (ms) setTimeout(() => el.classList.remove(cls), ms);
+  }
+  function fxPop(text, x, y, cls) {
+    const el = document.createElement("span");
+    el.className = "fx-pop" + (cls ? " " + cls : "");
+    el.textContent = text;
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    $("fx").appendChild(el);
+    setTimeout(() => el.remove(), 1100);
+  }
+  function fxScore(points) {
+    const box = document.querySelector(".hud-item.score");
+    if (box) {
+      const r = box.getBoundingClientRect();
+      fxPop("+" + points, r.left + r.width / 2, r.bottom + 6, "gold");
+    }
+    retrigger($("hudScore"), "slam", 520);
+  }
+
+  /* ---------- Sound (tiny synth, no files) ---------- */
+  let audio = null;
+  function tone(ctx, freq, start, dur, type, vol) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type || "square";
+    o.frequency.setValueAtTime(freq, start);
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(vol || 0.07, start + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start(start);
+    o.stop(start + dur + 0.02);
+  }
+  function playSound(kind) {
+    if (!store.sound) return;
+    try {
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === "suspended") audio.resume();
+    } catch (e) {
+      return;
+    }
+    const t = audio.currentTime + 0.01;
+    if (kind === "good") { tone(audio, 520, t, 0.09); tone(audio, 780, t + 0.08, 0.14); }
+    else if (kind === "big") { [523, 659, 784, 1047].forEach((f, i) => tone(audio, f, t + i * 0.07, 0.16)); }
+    else if (kind === "miss") { tone(audio, 160, t, 0.12, "sawtooth", 0.05); }
+    else if (kind === "hint") { tone(audio, 440, t, 0.08, "triangle", 0.05); }
+    else if (kind === "time") { tone(audio, 300, t, 0.16, "triangle"); tone(audio, 200, t + 0.14, 0.22, "triangle"); }
+    else if (kind === "dive") { tone(audio, 240, t, 0.12, "triangle"); tone(audio, 420, t + 0.1, 0.16, "triangle"); }
+    else if (kind === "finish") { [392, 523, 659, 784].forEach((f, i) => tone(audio, f, t + i * 0.09, 0.22, "triangle")); }
+    else if (kind === "tick") { tone(audio, 880, t, 0.04, "square", 0.03); }
+  }
+  function renderSoundBtn() {
+    const btn = $("soundBtn");
+    if (!btn) return;
+    btn.textContent = store.sound ? "♪ on" : "♪ off";
+    btn.setAttribute("aria-pressed", store.sound ? "true" : "false");
+    btn.classList.toggle("off", !store.sound);
+  }
+  function toggleSound() {
+    store.sound = !store.sound;
+    saveStore();
+    renderSoundBtn();
+    if (store.sound) playSound("hint");
   }
 
   /* ---------- Screens ---------- */
   const SCREENS = ["home", "dive", "result", "archive"];
   function show(name) {
+    document.body.dataset.screen = name;
     for (const s of SCREENS) $("screen-" + s).classList.toggle("hidden", s !== name);
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   }
@@ -235,9 +378,11 @@
   let locked = true;
   let pendingSuggestion = null;
 
+  let lastSec = null;
   function startTimer() {
     stopTimer();
     endTs = performance.now() + ROUND_SECONDS * 1000;
+    lastSec = null;
     locked = false;
     tickTimer();
     timerId = setInterval(tickTimer, 60);
@@ -252,14 +397,23 @@
     $("timeFill").style.width = (remaining / ROUND_SECONDS * 100) + "%";
     const low = remaining <= 5;
     $("timeFill").classList.toggle("low", low);
-    $("timeFill").parentElement.parentElement.querySelector(".hud-item.timer").classList.toggle("low", low);
+    $("sonar").classList.toggle("low", low);
+    if (secs !== lastSec) {
+      lastSec = secs;
+      if (low && secs > 0 && !locked) playSound("tick");
+    }
     if (remaining <= 0 && !locked) timeUp();
   }
 
   function updateHud() {
-    $("hudDepth").textContent = state.depth.toLocaleString("en-US") + " m";
-    $("hudScore").textContent = state.score + " / 700";
-    $("hudPrompt").textContent = (state.idx + 1) + " / " + ROUNDS;
+    roll($("hudDepth"), state.depth, (v) => v.toLocaleString("en-US") + " m");
+    roll($("hudScore"), state.score, (v) => v + "/700");
+    $("hudPrompt").textContent = "Prompt " + (state.idx + 1) + " of " + ROUNDS;
+    $("hudZone").textContent = zoneInfo(state.depth).name;
+    const segs = $("hudSegs").children;
+    for (let i = 0; i < segs.length; i++) {
+      segs[i].className = "seg" + (i < state.entries.length ? " done" : (i === state.idx ? " now" : ""));
+    }
     setGauge(state.depth);
   }
 
@@ -280,7 +434,13 @@
       depth: 0,
       entries: [],
     };
+    $("hudDepth").dataset.val = "0";
+    $("hudDepth").textContent = "0 m";
+    $("hudScore").dataset.val = "0";
+    $("hudScore").textContent = "0/700";
+    setGauge(0, true);
     show("dive");
+    playSound("dive");
     updateHud();
     renderPrompt();
   }
@@ -300,6 +460,7 @@
     $("nextBtn").textContent = state.idx === ROUNDS - 1 ? "See result →" : "Next prompt →";
     highlightLadder(null);
     updateHud();
+    retrigger($("diveCard"), "card-in", 420);
     $("answerInput").focus();
     startTimer();
   }
@@ -326,10 +487,14 @@
     if (sug) {
       pendingSuggestion = { key: norm(sug.label), tier: sug.tier, label: sug.label };
       setFeedback("No echo — did you mean “" + sug.label + "”? Press Dive again to keep it.", "hint");
+      playSound("hint");
+      retrigger($("diveCard"), "jolt", 380);
       return;
     }
     pendingSuggestion = null;
     setFeedback("No echo. Try another answer while the clock runs.", "bad");
+    playSound("miss");
+    retrigger($("diveCard"), "jolt", 380);
   }
 
   function setFeedback(text, cls) {
@@ -369,6 +534,12 @@
     $("revealDetail").textContent = "“" + label + "” is " + TIERS[tier].name + ". You sank " +
       (points * 10).toLocaleString("en-US") + " m to " + state.depth.toLocaleString("en-US") +
       " m (" + zoneInfo(state.depth).name + ").";
+    retrigger($("revealTier"), "gild", 850);
+    fxScore(points);
+    retrigger($("diveCard"), "punch", 520);
+    if (tier >= 4) retrigger($("ocean"), "shake", 650);
+    retrigger($("playerKrill"), "blub-on", 950);
+    playSound(tier >= 4 ? "big" : "good");
   }
 
   function timeUp() {
@@ -384,9 +555,12 @@
     $("timeFill").style.width = "0%";
     $("feedback").textContent = "";
     $("feedback").className = "feedback";
+    updateHud();
     showReveal("Time's up — no echo");
     $("revealTier").style.color = "#a3b6d6";
     $("revealDetail").textContent = "No answer this time. You stay at " + state.depth.toLocaleString("en-US") + " m.";
+    playSound("time");
+    retrigger($("diveCard"), "jolt", 380);
   }
 
   function showReveal(title, detail, tierColor) {
@@ -425,6 +599,8 @@
     saveStore();
     renderResult(record);
     show("result");
+    setGauge(record.depth, true);
+    playSound("finish");
     refreshHomeMeta();
   }
 
@@ -445,7 +621,8 @@
       record.mode === "daily" ? "Daily dive #" + diveNumber(record.dateKey) + " · " + prettyDate(record.dateKey, true) :
       record.mode === "archive" ? "Archive dive · " + prettyDate(record.dateKey, true) :
       "Unlimited dive";
-    $("resultDepth").textContent = record.depth.toLocaleString("en-US") + " m";
+    $("resultDepth").dataset.val = "0";
+    roll($("resultDepth"), record.depth, (v) => v.toLocaleString("en-US") + " m");
     $("resultZone").textContent = zone.name;
     setGauge(record.depth);
     $("resultSummary").textContent = opts.summary || verdict(record.depth);
@@ -475,8 +652,8 @@
         missedHtml = '<p class="r-missed"><strong>Still out there:</strong> ' +
           en.missed.map((m) => escapeHtml(m.label) + " (" + TIERS[m.tier].name + ")").join(", ") + "</p>";
       }
-      return "<li><span class='r-prompt'>" + (i + 1) + ". " + escapeHtml(en.q) + "</span>" +
-        answer + tierHtml + missedHtml + "</li>";
+      return "<li class='res-row' style='animation-delay:" + (i * 70) + "ms'><span class='r-prompt'>" + (i + 1) + ". " +
+        escapeHtml(en.q) + "</span>" + answer + tierHtml + missedHtml + "</li>";
     }).join("");
 
     $("resultEyebrow").className = "eyebrow";
@@ -577,7 +754,7 @@
     locked = true;
     refreshHomeMeta();
     show("home");
-    setGauge(0);
+    setGauge(0, true);
   }
   function openDaily() {
     const key = todayKey();
@@ -594,7 +771,7 @@
     locked = true;
     renderArchive();
     show("archive");
-    setGauge(0);
+    setGauge(0, true);
   }
   function openUnlimited() {
     startDive("unlimited", null);
@@ -602,11 +779,13 @@
 
   function init() {
     renderLadders();
-    buildRuler();
+    buildWorld();
     spawnBubbles();
+    renderSoundBtn();
     refreshHomeMeta();
-    setGauge(0);
+    setGauge(0, true);
 
+    $("soundBtn").addEventListener("click", toggleSound);
     $("brandBtn").addEventListener("click", goHome);
     $("navDaily").addEventListener("click", openDaily);
     $("navArchive").addEventListener("click", openArchive);
@@ -634,10 +813,12 @@
       }
     });
 
-    window.addEventListener("resize", () => { if (state) setGauge(state.depth); });
+    window.addEventListener("resize", () => setGauge(curDepth, true));
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden && !locked) tickTimer();
     });
+    setTimeout(() => { const b = $("boot"); if (b) b.classList.add("gone"); }, 650);
+    setTimeout(() => { const b = $("boot"); if (b) b.remove(); }, 1300);
     goHome();
   }
 
