@@ -1,0 +1,321 @@
+/* Prompt bank and rarity tiers for the daily dive. */
+const TIERS = {
+  1: { name: "Plankton", points: 10, color: "#d7e1f2", blurb: "The answer everyone types first" },
+  2: { name: "Too clever", points: 15, color: "#ffb35c", blurb: "Fits, but dodges the prompt" },
+  3: { name: "Schooler", points: 30, color: "#7deaff", blurb: "A solid answer plenty of people know" },
+  4: { name: "Rare", points: 60, color: "#ff7bac", blurb: "Genuinely uncommon" },
+  5: { name: "Deep cut", points: 85, color: "#bfa7ff", blurb: "Few people would think of it" },
+  6: { name: "One in a krillion", points: 100, color: "#ffe08a", blurb: "The single rarest answer on the list" },
+};
+const TIER_ORDER = [1, 2, 3, 4, 5, 6];
+
+const PROMPTS = [
+  {
+    q: "Name a sea creature",
+    tiers: {
+      1: ["shark", "dolphin"],
+      2: ["fish"],
+      3: ["octopus", "seahorse", "whale", "crab", "sea turtle", "starfish", "jellyfish", "stingray"],
+      4: ["narwhal", "manatee", "squid", "lobster", "eel", "clownfish", "walrus", "seal", "orca", "swordfish"],
+      5: ["blobfish", "sea pig", "anglerfish", "giant squid", "sea cucumber", "manta ray", "yeti crab", "dumbo octopus"],
+      6: ["barreleye"],
+    },
+  },
+  {
+    q: "Name a pizza topping",
+    tiers: {
+      1: ["pepperoni", "cheese"],
+      2: ["pineapple"],
+      3: ["mushroom", "sausage", "onion", "bell pepper", "olives", "bacon", "ham", "tomato", "basil", "chicken"],
+      4: ["anchovy", "jalapeno", "artichoke", "spinach", "feta", "ricotta", "prosciutto", "tuna", "corn", "eggplant"],
+      5: ["capers", "truffle", "gorgonzola", "potato", "brie", "pumpkin"],
+      6: ["caviar"],
+    },
+  },
+  {
+    q: "Name a colour",
+    tiers: {
+      1: ["red", "blue"],
+      2: ["transparent", "rainbow"],
+      3: ["green", "yellow", "purple", "orange", "pink", "black", "white", "brown", "grey", "violet"],
+      4: ["turquoise", "magenta", "crimson", "indigo", "teal", "cyan", "lavender", "maroon", "gold", "silver"],
+      5: ["chartreuse", "vermilion", "ochre", "periwinkle", "cerulean", "mauve", "puce"],
+      6: ["vantablack"],
+    },
+  },
+  {
+    q: "Name a fruit",
+    tiers: {
+      1: ["apple", "banana"],
+      2: ["tomato"],
+      3: ["orange", "strawberry", "grape", "mango", "pear", "peach", "cherry", "watermelon", "pineapple", "lemon"],
+      4: ["kiwi", "blueberry", "raspberry", "pomegranate", "apricot", "plum", "fig", "grapefruit", "avocado", "lychee"],
+      5: ["persimmon", "dragonfruit", "durian", "passionfruit", "starfruit", "quince", "papaya", "guava"],
+      6: ["black sapote"],
+    },
+  },
+  {
+    q: "Name a country",
+    tiers: {
+      1: ["usa", "canada"],
+      2: ["england"],
+      3: ["mexico", "france", "japan", "brazil", "india", "china", "australia", "germany", "italy", "spain"],
+      4: ["iceland", "norway", "peru", "kenya", "greece", "thailand", "egypt", "argentina", "ireland", "switzerland"],
+      5: ["bhutan", "mongolia", "madagascar", "slovenia", "uruguay", "kazakhstan", "papua new guinea"],
+      6: ["nauru"],
+    },
+  },
+  {
+    q: "Name a sport",
+    tiers: {
+      1: ["soccer", "basketball"],
+      2: ["esports", "walking"],
+      3: ["baseball", "tennis", "hockey", "golf", "swimming", "running", "volleyball", "boxing", "cricket", "skiing"],
+      4: ["badminton", "rugby", "cycling", "wrestling", "rowing", "archery", "gymnastics", "table tennis", "figure skating", "rock climbing"],
+      5: ["curling", "fencing", "biathlon", "luge", "decathlon", "speed skating", "water polo", "dodgeball"],
+      6: ["underwater hockey"],
+    },
+  },
+  {
+    q: "Name a musical instrument",
+    tiers: {
+      1: ["piano", "guitar"],
+      2: ["laptop", "turntable"],
+      3: ["violin", "drums", "flute", "trumpet", "saxophone", "cello", "bass", "clarinet", "harp", "ukulele"],
+      4: ["banjo", "trombone", "harmonica", "accordion", "oboe", "bagpipes", "xylophone", "bassoon", "mandolin", "tuba"],
+      5: ["theremin", "sitar", "didgeridoo", "harpsichord", "sousaphone", "erhu", "kalimba", "crumhorn"],
+      6: ["octobass"],
+    },
+  },
+  {
+    q: "Name a board game",
+    tiers: {
+      1: ["monopoly", "chess"],
+      2: ["tic tac toe", "checkers"],
+      3: ["scrabble", "clue", "sorry", "risk", "jenga", "connect four", "battleship", "ticket to ride", "uno", "pictionary"],
+      4: ["catan", "carcassonne", "candy land", "dixit", "pandemic", "sequence", "yahtzee", "trivial pursuit", "axis and allies", "talisman"],
+      5: ["scythe", "root", "wingspan", "brass birmingham", "terraforming mars", "twilight struggle", "patchwork", "azul"],
+      6: ["crokinole"],
+    },
+  },
+  {
+    q: "Name a vegetable",
+    tiers: {
+      1: ["carrot", "broccoli"],
+      2: ["cucumber"],
+      3: ["potato", "onion", "lettuce", "cabbage", "spinach", "peas", "corn", "celery", "bell pepper", "pumpkin"],
+      4: ["kale", "beet", "radish", "eggplant", "zucchini", "asparagus", "cauliflower", "leek", "turnip", "brussels sprouts"],
+      5: ["parsnip", "artichoke", "okra", "fennel", "rutabaga", "swiss chard", "kohlrabi", "watercress"],
+      6: ["salsify"],
+    },
+  },
+  {
+    q: "Name a dog breed",
+    tiers: {
+      1: ["golden retriever", "labrador"],
+      2: ["hot dog", "mutt"],
+      3: ["poodle", "german shepherd", "bulldog", "beagle", "husky", "chihuahua", "pug", "dachshund", "boxer", "rottweiler"],
+      4: ["corgi", "dalmatian", "shih tzu", "doberman", "great dane", "border collie", "bernese mountain dog", "jack russell", "newfoundland", "samoyed"],
+      5: ["xoloitzcuintli", "komondor", "saluki", "borzoi", "afghan hound", "basenji", "coton de tulear", "bergamasco"],
+      6: ["otterhound"],
+    },
+  },
+  {
+    q: "Name a Disney movie",
+    tiers: {
+      1: ["frozen", "the lion king"],
+      2: ["a marvel movie"],
+      3: ["moana", "aladdin", "tangled", "cinderella", "toy story", "finding nemo", "encanto", "beauty and the beast", "mulan", "peter pan"],
+      4: ["zootopia", "hercules", "lilo and stitch", "brave", "the princess and the frog", "ratatouille", "dumbo", "sleeping beauty", "pocahontas", "wreck it ralph"],
+      5: ["treasure planet", "atlantis the lost empire", "brother bear", "the emperor's new groove", "fantasia", "the black cauldron", "the great mouse detective", "the rescuers"],
+      6: ["saludos amigos"],
+    },
+  },
+  {
+    q: "Name a type of weather",
+    tiers: {
+      1: ["rain", "snow"],
+      2: ["rainbow"],
+      3: ["sunny", "windy", "cloudy", "storm", "fog", "hail", "drizzle", "thunder", "lightning", "wind"],
+      4: ["sleet", "blizzard", "tornado", "hurricane", "monsoon", "typhoon", "frost", "heatwave", "sandstorm", "thunderstorm"],
+      5: ["derecho", "chinook", "graupel", "virga", "sundog", "ice storm", "nor'easter", "diamond dust"],
+      6: ["haboob"],
+    },
+  },
+  {
+    q: "Name a kitchen utensil or appliance",
+    tiers: {
+      1: ["spoon", "fork"],
+      2: ["hands"],
+      3: ["knife", "pan", "oven", "blender", "toaster", "whisk", "spatula", "pot", "kettle", "fridge"],
+      4: ["colander", "grater", "ladle", "tongs", "mixer", "food processor", "skillet", "peeler", "rolling pin", "mortar and pestle"],
+      5: ["mandoline", "zester", "ricer", "deba knife", "chinois", "spiralizer", "mezzaluna"],
+      6: ["tamis"],
+    },
+  },
+  {
+    q: "Name an ice cream flavour",
+    tiers: {
+      1: ["vanilla", "chocolate"],
+      2: ["milk"],
+      3: ["strawberry", "mint chocolate chip", "cookies and cream", "mango", "coffee", "caramel", "chocolate chip", "banana", "pistachio", "cookie dough"],
+      4: ["rocky road", "butter pecan", "rum and raisin", "matcha", "salted caramel", "black raspberry", "neapolitan", "bubblegum", "tiramisu", "sorbet"],
+      5: ["black sesame", "lavender", "ube", "saffron", "rose water", "sweet corn", "basil"],
+      6: ["tiger tail"],
+    },
+  },
+  {
+    q: "Name a capital city",
+    tiers: {
+      1: ["london", "paris"],
+      2: ["pretoria"],
+      3: ["tokyo", "ottawa", "washington", "rome", "madrid", "berlin", "moscow", "beijing", "canberra", "seoul"],
+      4: ["lisbon", "oslo", "helsinki", "reykjavik", "nairobi", "lima", "warsaw", "vienna", "prague", "dublin"],
+      5: ["ulaanbaatar", "ouagadougou", "antananarivo", "naypyidaw", "astana", "montevideo", "wellington", "tallinn"],
+      6: ["nusantara"],
+    },
+  },
+  {
+    q: "Name a thing in a bedroom",
+    tiers: {
+      1: ["bed", "pillow"],
+      2: ["monsters", "a secret"],
+      3: ["blanket", "lamp", "dresser", "mirror", "closet", "desk", "clock", "window", "nightstand", "clothes"],
+      4: ["bookshelf", "fan", "rug", "curtain", "charger", "slippers", "books", "hanger", "wardrobe", "teddy bear"],
+      5: ["lava lamp", "dreamcatcher", "humidifier", "air purifier", "weighted blanket", "vanity", "sleep mask", "white noise machine"],
+      6: ["cpap machine"],
+    },
+  },
+  {
+    q: "Name a breakfast food",
+    tiers: {
+      1: ["eggs", "cereal"],
+      2: ["brunch", "leftover pizza"],
+      3: ["toast", "pancakes", "bacon", "oatmeal", "waffles", "bagel", "coffee", "orange juice", "yogurt", "muffin"],
+      4: ["croissant", "french toast", "omelette", "granola", "hash browns", "sausage", "porridge", "scones", "english muffin", "smoothie bowl"],
+      5: ["shakshuka", "congee", "huevos rancheros", "kedgeree", "tattie scone", "aebleskiver"],
+      6: ["kaya toast"],
+    },
+  },
+  {
+    q: "Name a gemstone",
+    tiers: {
+      1: ["diamond", "ruby"],
+      2: ["ice"],
+      3: ["emerald", "sapphire", "opal", "amethyst", "pearl", "topaz", "quartz", "jade", "garnet", "turquoise"],
+      4: ["aquamarine", "moonstone", "peridot", "citrine", "tourmaline", "lapis lazuli", "onyx", "obsidian", "tanzanite", "morganite"],
+      5: ["alexandrite", "larimar", "charoite", "moldavite", "tsavorite", "hiddenite", "benitoite"],
+      6: ["painite"],
+    },
+  },
+  {
+    q: "Name a dinosaur",
+    tiers: {
+      1: ["t-rex", "triceratops"],
+      2: ["chicken"],
+      3: ["stegosaurus", "velociraptor", "brachiosaurus", "pterodactyl", "apatosaurus", "diplodocus", "spinosaurus", "ankylosaurus", "parasaurolophus", "allosaurus"],
+      4: ["iguanodon", "archaeopteryx", "carnotaurus", "baryonyx", "dilophosaurus", "utahraptor", "gallimimus", "therizinosaurus", "deinonychus", "mosasaurus"],
+      5: ["giganotosaurus", "argentinosaurus", "sinosauropteryx", "maiasaura", "irritator", "nigersaurus", "concavenator", "yi qi"],
+      6: ["bambiraptor"],
+    },
+  },
+  {
+    q: "Name a job",
+    tiers: {
+      1: ["teacher", "doctor"],
+      2: ["retiree"],
+      3: ["nurse", "firefighter", "police officer", "chef", "engineer", "lawyer", "farmer", "pilot", "artist", "plumber"],
+      4: ["electrician", "dentist", "architect", "librarian", "mechanic", "pharmacist", "vet", "carpenter", "journalist", "paramedic"],
+      5: ["actuary", "sommelier", "luthier", "falconer", "blacksmith", "cartographer", "beekeeper", "glassblower"],
+      6: ["water slide tester"],
+    },
+  },
+  {
+    q: "Name a bird",
+    tiers: {
+      1: ["eagle", "penguin"],
+      2: ["kiwi"],
+      3: ["sparrow", "robin", "owl", "parrot", "swan", "duck", "crow", "pigeon", "flamingo", "peacock"],
+      4: ["cardinal", "blue jay", "hummingbird", "woodpecker", "toucan", "pelican", "heron", "hawk", "falcon", "seagull"],
+      5: ["kookaburra", "cassowary", "hoopoe", "lyrebird", "shoebill", "hoatzin", "secretary bird", "resplendent quetzal"],
+      6: ["potoo"],
+    },
+  },
+  {
+    q: "Name a tree",
+    tiers: {
+      1: ["oak", "maple"],
+      2: ["christmas tree"],
+      3: ["pine", "willow", "birch", "cedar", "elm", "apple tree", "cherry blossom", "redwood", "sycamore", "ash"],
+      4: ["baobab", "sequoia", "cypress", "magnolia", "eucalyptus", "banyan", "fir", "larch", "rowan", "poplar"],
+      5: ["wollemi pine", "dragon blood tree", "monkey puzzle tree", "ghost gum", "kauri", "frankincense tree"],
+      6: ["pando"],
+    },
+  },
+  {
+    q: "Name a superhero",
+    tiers: {
+      1: ["superman", "batman"],
+      2: ["an avenger"],
+      3: ["spider-man", "iron man", "wonder woman", "captain america", "hulk", "thor", "flash", "aquaman", "wolverine", "black widow"],
+      4: ["deadpool", "doctor strange", "black panther", "green lantern", "hawkeye", "scarlet witch", "storm", "nightcrawler", "star-lord", "ant-man"],
+      5: ["squirrel girl", "dogwelder", "booster gold", "zatanna", "the tick", "blue beetle", "matter-eater lad", "deadman"],
+      6: ["arm-fall-off boy"],
+    },
+  },
+  {
+    q: "Name a soft drink",
+    tiers: {
+      1: ["coca-cola", "pepsi"],
+      2: ["water"],
+      3: ["sprite", "fanta", "dr pepper", "mountain dew", "7up", "root beer", "ginger ale", "orange soda", "lemonade", "iced tea"],
+      4: ["cream soda", "grape soda", "sarsaparilla", "birch beer", "ramune", "irn-bru", "club soda", "tonic water"],
+      5: ["chinotto", "moxie", "faygo", "tab", "inca kola", "brio", "kola champagne"],
+      6: ["stoney tangawizi"],
+    },
+  },
+  {
+    q: "Name a dessert",
+    tiers: {
+      1: ["cake", "ice cream"],
+      2: ["cheese"],
+      3: ["brownie", "cookie", "pie", "cheesecake", "chocolate", "pudding", "donut", "cupcake", "tiramisu", "apple pie"],
+      4: ["creme brulee", "mousse", "baklava", "churros", "pavlova", "panna cotta", "macaron", "red velvet cake", "sticky toffee pudding", "trifle"],
+      5: ["mochi", "affogato", "croquembouche", "baked alaska", "banoffee pie", "knafeh", "dacquoise"],
+      6: ["jalebi"],
+    },
+  },
+  {
+    q: "Name something you bring to the beach",
+    tiers: {
+      1: ["towel", "sunscreen"],
+      2: ["yourself"],
+      3: ["umbrella", "sunglasses", "swimsuit", "cooler", "hat", "water", "chair", "flip flops", "snacks", "ball"],
+      4: ["boogie board", "snorkel", "beach blanket", "bucket and spade", "frisbee", "speaker", "book", "kite", "camera", "surfboard"],
+      5: ["metal detector", "volleyball net", "beach wagon", "shade tent", "hammock", "bodyboard"],
+      6: ["crab net"],
+    },
+  },
+  {
+    q: "Name a cheese",
+    tiers: {
+      1: ["cheddar", "mozzarella"],
+      2: ["cheese spread"],
+      3: ["swiss", "feta", "brie", "parmesan", "goat cheese", "blue cheese", "cream cheese", "gouda", "provolone", "halloumi"],
+      4: ["camembert", "manchego", "gruyere", "ricotta", "gorgonzola", "havarti", "emmental", "roquefort", "burrata", "colby"],
+      5: ["raclette", "stilton", "taleggio", "comte", "mimolette", "epoisses", "valdeon"],
+      6: ["casu marzu"],
+    },
+  },
+  {
+    q: "Name a thing you find in space",
+    tiers: {
+      1: ["star", "planet"],
+      2: ["nothing"],
+      3: ["moon", "sun", "comet", "asteroid", "black hole", "galaxy", "nebula", "meteor", "saturn", "mars"],
+      4: ["supernova", "quasar", "pulsar", "exoplanet", "neutron star", "milky way", "astronaut", "satellite", "telescope", "dwarf planet"],
+      5: ["magnetar", "kuiper belt", "oort cloud", "cosmic microwave background", "white dwarf", "red giant", "event horizon", "dark matter"],
+      6: ["bootes void"],
+    },
+  },
+];
