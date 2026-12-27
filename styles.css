@@ -245,15 +245,7 @@ body.no-alert .alert { display: none; }
   animation: ticker 52s linear infinite;
 }
 .ticker-track i { color: var(--pink); font-style: normal; }
-.top-sub {
-  display: flex; justify-content: center; gap: 18px;
-  padding: 3px 0 2px; font-size: 12px; letter-spacing: 0.1em;
-  background: linear-gradient(180deg, rgba(8, 26, 48, 0.55), transparent);
-}
-.top-sub a { color: #9fb6d8; text-decoration: underline; text-underline-offset: 2px; }
-.top-sub a:hover { color: var(--cyan); }
-body:not([data-screen="home"]) .ticker,
-body:not([data-screen="home"]) .top-sub { display: none; }
+body:not([data-screen="home"]) .ticker { display: none; }
 
 /* ---------- Corners ---------- */
 .corner-tl, .corner-tr {
@@ -276,21 +268,6 @@ body[data-screen="dive"] .corner-tr { top: var(--corner-dive); }
 .icon-btn .slash { display: none; }
 .icon-btn.off .slash { display: block; }
 .icon-btn.off .wave { display: none; }
-body:not([data-screen="home"]) #shirtBtn { display: none; }
-
-.sup-btn {
-  display: flex; align-items: center; gap: 6px;
-  height: 34px; padding: 0 10px 0 8px;
-  background: #3a1428; border: 2px solid var(--pink); color: #ffe3ee;
-  text-decoration: none; line-height: 1.05;
-  box-shadow: 0 0 14px rgba(255, 93, 143, 0.33);
-  font-size: 11px;
-}
-.sup-btn b { display: block; font-weight: 400; letter-spacing: 0.08em; }
-.sup-btn small { display: block; font-size: 10px; color: #ffb3c7; letter-spacing: 0.04em; }
-.sup-ic { color: var(--pink); font-size: 15px; line-height: 1; }
-body:not([data-screen="home"]) .sup-btn { display: none; }
-
 /* ---------- Menu drawer ---------- */
 .menu-scrim { position: fixed; inset: 0; z-index: 44; background: rgba(2, 5, 11, 0.6); }
 .menu {
@@ -337,7 +314,6 @@ main { position: relative; z-index: 10; width: 100%; }
   animation: title-flicker 5s step-end infinite;
 }
 .logo span { display: inline-block; animation: bob-l 3.2s ease-in-out infinite; }
-.logo .tld { font-size: 0.5em; letter-spacing: 0.04em; }
 .tagline {
   margin: 6px 0 0; color: var(--cyan);
   font-size: clamp(18px, 2.4vw, 28px); letter-spacing: 0.3em; text-transform: uppercase;
@@ -363,9 +339,6 @@ main { position: relative; z-index: 10; width: 100%; }
   text-shadow: 0 1px 0 rgba(5, 10, 20, 0.8);
 }
 .text-link:hover { color: var(--pink); }
-.text-link.cyan { color: var(--cyan); font-size: clamp(12px, 1vw, 13px); letter-spacing: 0.1em; }
-.text-link.cyan:hover { color: var(--foam); }
-.text-link .short { display: none; }
 
 .panel {
   background: rgba(11, 21, 38, 0.9); border: 2px solid var(--line);
@@ -391,11 +364,6 @@ main { position: relative; z-index: 10; width: 100%; }
   transition: transform 0.12s, box-shadow 0.15s;
 }
 .promo:hover { transform: translateY(-1px); }
-.promo-ad {
-  box-shadow: 0 0 0 2px #050a14, 0 0 0 4px var(--pink), 0 0 18px rgba(255, 93, 143, 0.32);
-  margin-bottom: 10px; font-size: clamp(16px, 1.5vw, 19px);
-}
-.promo-ad:hover { box-shadow: 0 0 0 2px #050a14, 0 0 0 4px var(--pink), 0 0 26px rgba(255, 93, 143, 0.55); }
 .promo-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
 @media (min-width: 700px) {
   .promo-row { grid-template-columns: 1fr 1.16fr; gap: 12px; }
@@ -449,7 +417,7 @@ main { position: relative; z-index: 10; width: 100%; }
   padding: 4px 10px 2px; font-size: 12px; letter-spacing: 0.1em; white-space: nowrap;
 }
 .meta-more:hover { color: var(--foam); border-color: rgba(77, 227, 255, 0.65); }
-.home-meta-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.home-meta-btns { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
 .mini-btn {
   background: rgba(11, 21, 38, 0.85); border: 1px solid var(--line); color: #9fb6d8;
   padding: 8px 4px 6px; min-height: 44px;
@@ -463,41 +431,6 @@ main { position: relative; z-index: 10; width: 100%; }
   text-decoration: underline; text-underline-offset: 2px; font-size: 12px;
 }
 .foot-link:hover { color: var(--cyan); }
-
-/* ---------- Notice card ---------- */
-.notice-card {
-  display: none; position: fixed; right: 24px; bottom: 20px; width: 276px; z-index: 35;
-  background: #101d33f5; border: 2px solid var(--pink);
-  box-shadow: 0 0 24px rgba(255, 93, 143, 0.25), 0 10px 30px rgba(0, 0, 0, 0.5);
-  padding: 14px 16px 12px;
-}
-@media (min-width: 1180px) {
-  body[data-screen="home"] .notice-card { display: block; }
-}
-.notice-card.notice-open { display: block; z-index: 46; }
-.notice-x {
-  position: absolute; right: 8px; top: 6px; width: 24px; height: 24px; padding: 0;
-  background: none; border: 0; color: var(--drift); font-size: 18px; line-height: 1;
-}
-.notice-x:hover { color: var(--cyan); }
-.notice-card h2 { margin: 0 0 4px; font-size: 22px; font-weight: 400; letter-spacing: 0.02em; }
-.notice-lead { margin: 0 0 10px; font-size: 14px; color: var(--dim); line-height: 1.3; }
-.notice-cta {
-  width: 100%; border: 0; margin-bottom: 8px; padding: 9px 10px 7px;
-  background: var(--amber); color: #050a14; font-size: 18px; letter-spacing: 0.06em;
-  box-shadow: 0 2px 0 #a37f2e;
-}
-.notice-cta:hover { background: #ffe08a; }
-.notice-small { margin: 0 0 8px; font-size: 12px; color: #cfe0f5; text-align: center; line-height: 1.3; }
-.notice-body { margin: 0 0 10px; font-size: 13px; color: var(--drift); line-height: 1.35; }
-.notice-actions { display: flex; gap: 8px; }
-.notice-link {
-  flex: 1; text-align: center; text-decoration: none; padding: 7px 6px 5px;
-  font-size: 15px; letter-spacing: 0.06em;
-}
-.notice-link.pink { border: 2px solid var(--pink); color: #ffe3ee; background: #2a1020; }
-.notice-link.amber { border: 2px solid var(--amber); color: var(--amber); background: #2a2210; }
-.notice-link:hover { filter: brightness(1.2); }
 
 /* ---------- Dive screen ---------- */
 #screen-dive {
@@ -564,13 +497,11 @@ main { position: relative; z-index: 10; width: 100%; }
   display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center;
   color: var(--drift); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3;
 }
-.card-brand { color: var(--cyan); opacity: 0.8; font-size: 12px; letter-spacing: 0.12em; align-self: flex-end; }
 
 @media (min-width: 700px) {
   .dive-card { left: calc(50% - 24px); right: auto; width: 480px; margin-left: -240px; padding: 22px 26px 20px; }
   .dive-mode { font-size: 16px; }
-  .dive-card-foot { flex-direction: row; justify-content: space-between; align-items: center; text-align: left; font-size: 15px; }
-  .card-brand { align-self: auto; font-size: 13px; }
+  .dive-card-foot { font-size: 15px; }
 }
 
 .reveal {
@@ -592,10 +523,6 @@ main { position: relative; z-index: 10; width: 100%; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
   padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
   background: linear-gradient(180deg, rgba(5, 10, 20, 0) 0%, rgba(5, 10, 20, 0.35) 35%, rgba(5, 10, 20, 0.78) 70%, rgba(5, 10, 20, 0.92) 100%);
-}
-.dock-brand {
-  margin: 0 0 8px; text-align: center;
-  font-size: 13px; letter-spacing: 0.22em; color: #9fb6d8; text-shadow: 0 1px 0 #050a14;
 }
 .dock-inner { max-width: 600px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
 .sonar {
@@ -911,16 +838,9 @@ main { position: relative; z-index: 10; width: 100%; }
   .alert { font-size: 11px; letter-spacing: 0.1em; padding: 5px 28px 4px 10px; }
   .ticker { height: 26px; font-size: 11px; letter-spacing: 0.1em; }
   .ticker-track { gap: 18px; padding-left: 18px; }
-  .top-sub { font-size: 11px; padding: 2px 0 1px; }
   .corner-tl, .corner-tr { gap: 6px; }
   .icon-btn { width: 38px; height: 32px; }
-  .sup-btn { height: 32px; padding: 0 8px 0 7px; }
-  .sup-btn b { font-size: 10px; }
-  .sup-btn small { font-size: 9px; }
   .you { top: 142px; }
-  .home-links .long { display: none; }
-  .home-links .short { display: inline; }
-  .promo-ad { display: none; }
   .promo-row { gap: 9px; margin-bottom: 10px; }
   .promo { padding: 10px 12px 8px; font-size: 19px; }
   .promo-daily { padding-left: 42px; }
@@ -943,10 +863,8 @@ main { position: relative; z-index: 10; width: 100%; }
   .dive-card { top: 168px; }
   .prompt { margin: 5px 0 7px; }
   .dive-card-foot { flex-direction: column; align-items: center; font-size: 12px; gap: 3px; }
-  .card-brand { align-self: flex-end; font-size: 11px; }
   .reveal { top: 40%; }
   .dock { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
-  .dock-brand { font-size: 12px; margin-bottom: 6px; }
   .dock-inner { gap: 8px; }
   .dive-btn { padding: 9px 12px 7px; font-size: 19px; }
   .feedback { font-size: 14px; }

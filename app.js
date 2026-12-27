@@ -782,10 +782,6 @@
     $("howtoBtn").setAttribute("aria-expanded", on ? "true" : "false");
     $("howtoBtn").textContent = (on ? "▾" : "▸") + " HOW TO PLAY";
   }
-  function closeNotice() {
-    const card = $("noticeCard");
-    if (card) { card.classList.remove("notice-open"); }
-  }
   function goHome() {
     stopTimer();
     locked = true;
@@ -837,21 +833,15 @@
     $("howtoBtn").addEventListener("click", () => openHowto());
     $("footHowto").addEventListener("click", () => { window.scrollTo({ top: 0 }); openHowto(true); });
     $("footArchive").addEventListener("click", openArchive);
-    $("customBtn").addEventListener("click", openUnlimited);
-    $("shirtBtn").addEventListener("click", () => $("noticeCard").classList.toggle("notice-open"));
-    $("noticeClose").addEventListener("click", closeNotice);
-    $("noticeStart").addEventListener("click", () => { closeNotice(); openDaily(); });
     $("moreAboutBtn").addEventListener("click", () => {
       const panel = $("aboutPanel");
       const hid = panel.classList.toggle("hidden");
-      $("moreAboutBtn").textContent = "MORE ABOUT KRILLION.CA " + (hid ? "▾" : "▴");
+      $("moreAboutBtn").textContent = "MORE ABOUT THE GAME " + (hid ? "▾" : "▴");
       $("moreAboutBtn").setAttribute("aria-expanded", hid ? "false" : "true");
     });
     $("startDaily").addEventListener("click", openDaily);
     $("homeDaily").addEventListener("click", openDaily);
-    $("homePlay").addEventListener("click", openDaily);
     $("homeUnlimited").addEventListener("click", openUnlimited);
-    $("homeCreate").addEventListener("click", openUnlimited);
     $("homeArchive").addEventListener("click", openArchive);
     $("archiveHome").addEventListener("click", goHome);
     $("resultHome").addEventListener("click", goHome);

@@ -4,12 +4,12 @@ A free daily word game where the rarest right answer wins. Seven prompts a day,
 25 seconds each. Every answer lands in a rarity tier worth 10 to 100 points, and
 every point sinks you 10 metres. A perfect dive is 700 points, or 7,000 m.
 
-This is a standalone, dependency-free fan copy of the Krillion daily dive, with
-its own prompt bank and original pixel art. The look follows krillion.ca: the
-top announcement strip and scrolling ticker, the VT323 title with pink and cyan
-shadows, a pixel sky with clouds, sun and fishing boat above a dark sea, the
-pixel-cut HUD pods, the prompt card over the water, the in-water reveal, the
-bottom dock with sonar timer, the depth ruler and a CRT scanline overlay.
+It is standalone and dependency-free, with its own prompt bank and original
+pixel art: the top announcement strip and scrolling ticker, the VT323 title
+with pink and cyan shadows, a pixel sky with clouds, sun and fishing boat above
+a dark sea, the pixel-cut HUD pods, the prompt card over the water, the
+in-water reveal, the bottom dock with sonar timer, the depth ruler and a CRT
+scanline overlay.
 
 Play it on GitHub Pages:
 https://dajinbuuuu-alt.github.io/Krillion/
@@ -25,9 +25,9 @@ https://dajinbuuuu-alt.github.io/Krillion/
 - **Animated dive scene** — a boot screen, sky with sun, clouds and a boat, a
   waterline that scrolls as you sink, kelp, fish, jellyfish, a whale, a squid,
   anglerfish, a trench floor, rising bubbles and drifting marine snow.
-- **Home page** — ticker, support badge, free-play and daily tiles, the
-  "Begin descent" button, archive and play buttons, a how-to-play panel, an
-  about panel, a menu drawer and a desktop notice card.
+- **Home page** — ticker, free-play and daily tiles, the "Begin descent"
+  button, an archive button, a how-to-play panel, an about panel and a menu
+  drawer.
 - **Descent camera** — every point moves the world down past depth marks and
   zone lines (twilight, midnight, hadal), so deeper answers show darker water.
 - **Sonar timer** — a sweeping sonar dial with digits, plus a fuse bar that
